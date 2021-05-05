@@ -1071,4 +1071,7 @@
   <data name="AllTagsWithPages_TagCount" xml:space="preserve">
     <value>Number of tags of the page</value>
   </data>
+  <data name="Navigation_Title" xml:space="preserve">
+    <value>Help</value>
+  </data>
 </root>

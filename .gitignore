@@ -105,3 +105,5 @@ bower_components/
 src/Roadkill.Web/Assets/Scripts/roadkill.js
 roadkill.min.js
 **/Assets/CSS/*.css
+# Skolaris per-site settings (contain the database password); templates are in src/Roadkill.Web/Properties/PublishProfiles
+src/Roadkill.Web/appsettings.Prod.*.json

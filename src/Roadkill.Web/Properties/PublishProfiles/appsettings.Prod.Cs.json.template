@@ -1,0 +1,39 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "Roadkill": "Data Source=skolariswikicz.dbaserver.net;Initial Catalog=skolariswikicz;User ID=skolariswikicz;Password=SET_PASSWORD_HERE;TrustServerCertificate=True"
+  },
+  "Roadkill": {
+    "Installed": true,
+    "DatabaseName": "SqlServer",
+    "AdminRoleName": "Admin",
+    "EditorRoleName": "Editor",
+    "AttachmentsFolder": "~/App_Data/Attachments",
+    "AttachmentsRoutePath": "Attachments",
+    "ApiKeys": "",
+    "IsPublicSite": true,
+    "IgnoreSearchIndexErrors": true,
+    "UseHtmlWhiteList": true,
+    "UseObjectCache": true,
+    "UseBrowserCache": true,
+    "UserServiceType": "",
+    "UseAzureFileStorage": false,
+    "AzureConnectionString": "",
+    "AzureContainer": "",
+    "UiLanguage": "cs",
+    "SmtpHost": "",
+    "SmtpPort": 25,
+    "SmtpUsername": "",
+    "SmtpPassword": "",
+    "SmtpEnableSsl": false,
+    "SmtpFrom": "skolaris@skolaris.net",
+    "SmtpPickupDirectory": "~/App_Data/TempSmtp",
+    "IsDemoSite": false
+  }
+}

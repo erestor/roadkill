@@ -76,7 +76,28 @@ module Roadkill.Web
 
 		public static bindTimeAgo()
 		{
-			// Friendly times
+			// Friendly times, in the page's language (the theme sets <html lang> from the UI culture)
+			if (document.documentElement.lang === "cs")
+			{
+				$.extend((<any>$).timeago.settings.strings, {
+					prefixAgo: "před",
+					prefixFromNow: "za",
+					suffixAgo: null,
+					suffixFromNow: null,
+					seconds: "méně než minutou",
+					minute: "minutou",
+					minutes: "%d minutami",
+					hour: "hodinou",
+					hours: "%d hodinami",
+					day: "dnem",
+					days: "%d dny",
+					month: "měsícem",
+					months: "%d měsíci",
+					year: "rokem",
+					years: "%d lety"
+				});
+			}
+
 			$("#lastmodified-on").timeago();
 			$("#historytable .editedon").timeago();
 		}

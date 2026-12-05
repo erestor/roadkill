@@ -1,5 +1,5 @@
 <!-- Roadkill core header -->
-	@* Skolaris: only content pages (home page, wiki pages) are indexed; they set ViewData["Indexable"] = true *@
+	@* Skolaris: only content pages (home page, wiki pages, all pages, all tags) are indexed; they set ViewData["Indexable"] = true *@
 	@if (!(ViewData["Indexable"] is bool indexable && indexable))
 	{
 		<meta name="robots" content="noindex">

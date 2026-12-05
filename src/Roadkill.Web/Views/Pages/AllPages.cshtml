@@ -1,6 +1,7 @@
 ﻿@model IEnumerable<PageViewModel>
 @{
 	ViewBag.Title = SiteStrings.AllPages_Title;
+	ViewData["Indexable"] = true;
 }
 @if (RoadkillContext.IsAdmin)
 {

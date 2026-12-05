@@ -1,4 +1,9 @@
 <!-- Roadkill core header -->
+	@* Skolaris: only content pages (home page, wiki pages) are indexed; they set ViewData["Indexable"] = true *@
+	@if (!(ViewData["Indexable"] is bool indexable && indexable))
+	{
+		<meta name="robots" content="noindex">
+	}
 	<link rel="shortcut icon" href="@Url.Content("~/Assets/Images/favicon.png")" />
 	<link rel="search" href="@Url.Content("~/Assets/opensearch.xml")" type="application/opensearchdescription+xml" title="Skolaris Help" />
 	@Url.CssBundle()

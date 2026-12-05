@@ -187,12 +187,12 @@ namespace Roadkill.Core.DependencyResolution
 					// The javascript (and the REST api clients) expect PascalCase property names, as with ASP.NET MVC 5.
 					options.JsonSerializerOptions.PropertyNamingPolicy = null;
 				})
+				// Themes (Themes/xyz/Theme.cshtml) and plugin views are precompiled with the web project: a new theme
+				// needs a rebuild (Razor runtime compilation is deprecated in .NET 10).
 				.AddRazorOptions(options =>
 				{
 					options.ViewLocationExpanders.Add(new RoadkillViewLocationExpander());
-				})
-				// Custom themes (Themes/xyz/Theme.cshtml) and plugin views can be added without recompiling Roadkill.
-				.AddRazorRuntimeCompilation();
+				});
 		}
 
 		private static void AddAuthentication(IServiceCollection services)

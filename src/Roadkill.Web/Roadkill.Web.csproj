@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Held at 5.x: TypeScript 7 rejects the scripts' "module X.Y { }" namespaces, implicit 'this' and uninitialized properties -->
     <PackageReference Include="Microsoft.TypeScript.MSBuild" Version="5.9.3">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -26,9 +27,7 @@
   <ItemGroup>
     <!-- Static files and data that live outside of wwwroot, served by Roadkill's static file providers.
          Files already included by the SDK (e.g. .cshtml and .json) are excluded to avoid duplicates. -->
-    <Content Include="Assets\**;Themes\**;Plugins\**;App_Data\**"
-             Exclude="@(Content);App_Data\Logs\**;App_Data\Internal\Search\**;App_Data\TempSmtp\**;App_Data\*.sdf;App_Data\*.mdf;App_Data\*.ldf;**\*.ts"
-             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\**;Themes\**;Plugins\**;App_Data\**" Exclude="@(Content);App_Data\Logs\**;App_Data\Internal\Search\**;App_Data\TempSmtp\**;App_Data\*.sdf;App_Data\*.mdf;App_Data\*.ldf;**\*.ts" CopyToPublishDirectory="PreserveNewest" />
     <!-- Generated on build (see BundleRoadkillScripts) -->
     <Content Remove="Assets\Scripts\roadkill.js" />
   </ItemGroup>
@@ -90,15 +89,6 @@
     <ItemGroup>
       <ResolvedFileToPublish Include="Assets\Scripts\roadkill.js" RelativePath="Assets\Scripts\roadkill.js" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
-  </Target>
-
-  <!-- The _ViewImports/_ViewStart files are needed at runtime by the views that aren't precompiled (custom themes
-       and plugin views, compiled on the fly), so they are copied to the publish folder. -->
-  <Target Name="PublishRazorViewImports" AfterTargets="Publish">
-    <ItemGroup>
-      <RoadkillViewImports Include="**\_ViewImports.cshtml;**\_ViewStart.cshtml" Exclude="bin\**;obj\**;node_modules\**" />
-    </ItemGroup>
-    <Copy SourceFiles="@(RoadkillViewImports)" DestinationFiles="@(RoadkillViewImports->'$(PublishDir)%(RelativeDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

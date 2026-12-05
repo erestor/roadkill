@@ -15,8 +15,6 @@ namespace Roadkill.Core.Security
 	/// </remarks>
 	public class Salt
 	{
-		private static Random _random = new Random();
-
 		/// <summary>
 		/// The salt value.
 		/// </summary>
@@ -30,7 +28,7 @@ namespace Roadkill.Core.Security
 			StringBuilder builder = new StringBuilder(16);
 			for (int i = 0; i < 16; i++)
 			{
-				builder.Append((char)_random.Next(33, 126));
+				builder.Append((char)System.Security.Cryptography.RandomNumberGenerator.GetInt32(33, 126));
 			}
 
 			Value = builder.ToString();

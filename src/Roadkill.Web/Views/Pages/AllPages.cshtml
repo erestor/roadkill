@@ -42,7 +42,7 @@
 				}
 				if (RoadkillContext.IsAdmin)
 				{
-				<td class="delete">@Html.ActionLink(SiteStrings.Shared_DeleteLink, "Delete", new { id = pageModel.Id }, new { @class = "btn btn-mini btn-primary confirm" })</td>
+				<td class="delete">@Html.ActionLink(SiteStrings.Shared_DeleteLink, "Delete", new { id = pageModel.Id }, new { @class = "btn btn-mini btn-primary confirm", data_post = "true" })</td>
 				}
 			}
 			</tr>

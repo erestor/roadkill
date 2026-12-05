@@ -1,5 +1,6 @@
 using System;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Roadkill.Core.Localization;
 using Roadkill.Core.Configuration;
 using RoadkillUser = Roadkill.Core.Database.User;
@@ -67,6 +68,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// Updates the password for a user based for a reset key.
 		/// </summary>
 		[HttpPost]
+		[EnableRateLimiting(RateLimitPolicies.Login)]
 		public ActionResult CompleteResetPassword(string id, UserViewModel model)
 		{
 			// Don't use ModelState.isvalid as the UserViewModel instance only has an ID and two passwords
@@ -117,6 +119,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// If the login is unsuccessful, the default Login view is re-displayed.
 		/// </summary>
 		[HttpPost]
+		[EnableRateLimiting(RateLimitPolicies.Login)]
 		public ActionResult Login(string email, string password, string fromUrl)
 		{
 			string viewName = "Login";
@@ -243,6 +246,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// <param name="email">The email to reset the pasword for</param>
 		/// <returns></returns>
 		[HttpPost]
+		[EnableRateLimiting(RateLimitPolicies.Login)]
 		public ActionResult ResetPassword(string email)
 		{
 			if (ApplicationSettings.IsDemoSite)
@@ -289,6 +293,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// Resends a signup confirmation email, from the signupcomplete page.
 		/// </summary>
 		[HttpPost]
+		[EnableRateLimiting(RateLimitPolicies.Login)]
 		public ActionResult ResendConfirmation(string email)
 		{
 			RoadkillUser user = UserService.GetUser(email, false);
@@ -330,6 +335,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// </summary>
 		[HttpPost]
 		[RecaptchaRequired]
+		[EnableRateLimiting(RateLimitPolicies.Login)]
 		public ActionResult Signup(UserViewModel model, bool? isCaptchaValid)
 		{
 			Configuration.SiteSettings siteSettings = SettingsService.GetSiteSettings();

@@ -120,8 +120,15 @@ namespace Roadkill.Core.Security
 				User user = UserRepository.GetUserByEmail(email);
 				if (user != null)
 				{
-					if (user.Password == User.HashPassword(password, user.Salt))
+					if (user.VerifyPassword(password, out bool needsRehash))
 					{
+						// Upgrades the Roadkill 2.x SHA1 hashes (and older PBKDF2 settings) to the current PBKDF2 hash.
+						if (needsRehash)
+						{
+							user.SetPassword(password);
+							UserRepository.SaveOrUpdateUser(user);
+						}
+
 						SignIn(user.Id.ToString());
 
 						return true;

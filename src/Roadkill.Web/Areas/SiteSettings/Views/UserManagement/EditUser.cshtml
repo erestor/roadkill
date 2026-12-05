@@ -32,6 +32,7 @@
 	</p>
 
 	<form role="form" method="post" id="addedit-user-form">
+		@Html.AntiForgeryToken()
 		@(Html.HiddenFor<UserViewModel, Guid?>(x => x.Id))
 		@(Html.HiddenFor<UserViewModel, string>(x => x.ExistingEmail))
 		@(Html.HiddenFor<UserViewModel, string>(x => x.ExistingUsername))

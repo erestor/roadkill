@@ -3,6 +3,11 @@
 	ViewData["ToolsActive"] = true;
 }
 @Html.SiteSettingsNavigation()
+<script type="text/javascript">
+	$(function () {
+		Roadkill.Web.Setup.bindConfirmDelete();
+	});
+</script>
 
 
 @if (@TempData["SuccessMessage"] != null)
@@ -21,12 +26,12 @@ else if (@TempData["ErrorMessage"] != null)
 
 <div id="settings-container">
 	<div>
-		@Html.ActionLink(SiteStrings.SiteSettings_Tools_ClearDatabase, "ClearPages", routeValues: null, htmlAttributes: new { @class = "refreshlink btn btn-danger" })<br />
+		@Html.ActionLink(SiteStrings.SiteSettings_Tools_ClearDatabase, "ClearPages", routeValues: null, htmlAttributes: new { @class = "refreshlink btn btn-danger confirm", data_post = "true" })<br />
 		<p>@SiteStrings.SiteSettings_Tools_ClearDatabase_Label</p>
 	</div>
 
 	<div>
-		@Html.ActionLink(SiteStrings.SiteSettings_Tools_RebuildSearch, "UpdateSearchIndex", routeValues: null, htmlAttributes: new { @class = "refreshlink btn btn-success" })<br />
+		@Html.ActionLink(SiteStrings.SiteSettings_Tools_RebuildSearch, "UpdateSearchIndex", routeValues: null, htmlAttributes: new { @class = "refreshlink btn btn-success", data_post = "true" })<br />
 		<p>@SiteStrings.SiteSettings_Tools_RebuildSearch_Label</p>
 	</div>
 
@@ -57,6 +62,7 @@ else if (@TempData["ErrorMessage"] != null)
 		@SiteStrings.SiteSettings_Tools_ScrewTurnImport_Label
 	</p>
 	<form method="post" id="settings-form" action="@Url.Action("ImportFromScrewTurn", "Tools")">
+		@Html.AntiForgeryToken()
 		<fieldset>
 			<div class="form-group col-lg-12 row">
 				<label for="screwturnConnectionString">@SiteStrings.SiteSettings_Tools_ScrewTurnImport_Connection</label>
@@ -73,6 +79,7 @@ else if (@TempData["ErrorMessage"] != null)
 		@SiteStrings.SiteSettings_Tools_RenameTag_Label
 	</p>
 	<form method="post" id="settings-form" action="@Url.Action("RenameTag", "Tools")" role="form">
+		@Html.AntiForgeryToken()
 		<fieldset>
 			<div class="form-group col-lg-4 row">
 				<label for="oldTagName">@SiteStrings.SiteSettings_Tools_RenameTag_Existing</label>

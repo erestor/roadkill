@@ -20,6 +20,7 @@
 }
 
 <form role="form" method="post" action="@Url.Action("Clear", "Cache")">
+	@Html.AntiForgeryToken()
 	<input name="clear" type="submit" class="btn btn-primary" value="@SiteStrings.SiteSettings_Cache_Clear_Button" />
 </form>
 

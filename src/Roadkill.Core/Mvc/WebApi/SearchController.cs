@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Roadkill.Core.Security;
 using Roadkill.Core.Mvc.ViewModels;
 using Roadkill.Core.Services;
 
@@ -11,6 +13,7 @@ namespace Roadkill.Core.Mvc.WebApi
 	[ApiController]
 	[Route("api/search")]
 	[ApiKeyAuthorize]
+	[IgnoreAntiforgeryToken] // API key authentication, no cookie: not exposed to cross-site request forgery.
 	public class SearchController : Microsoft.AspNetCore.Mvc.ControllerBase
 	{
 		private readonly SearchService _searchService;
@@ -21,6 +24,7 @@ namespace Roadkill.Core.Mvc.WebApi
 		}
 
 		[HttpGet]
+		[EnableRateLimiting(RateLimitPolicies.Search)]
 		public IEnumerable<SearchResultViewModel> Get([FromQuery] string query)
 		{
 			return _searchService.Search(query);

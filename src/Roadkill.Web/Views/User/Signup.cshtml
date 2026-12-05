@@ -14,6 +14,7 @@
 			<div id="profile" class="lightborder rounded10 col-sm-12">
 
 				<form class="form-horizontal" role="form" method="post">
+					@Html.AntiForgeryToken()
 					@(Html.HiddenFor<UserViewModel, string>(h => h.ExistingEmail))
 					@(Html.HiddenFor<UserViewModel, string>(h => h.ExistingUsername))
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Roadkill.Core.Converters;
 using Roadkill.Core.Localization;
 using Roadkill.Core.Configuration;
@@ -61,6 +62,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// <summary>
 		/// Searches the lucene index using the search string provided.
 		/// </summary>
+		[EnableRateLimiting(RateLimitPolicies.Search)]
 		public ActionResult Search(string q)
 		{
 			ViewData["search"] = q;

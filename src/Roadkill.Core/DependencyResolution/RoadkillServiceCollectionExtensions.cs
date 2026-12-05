@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -65,6 +66,7 @@ namespace Roadkill.Core.DependencyResolution
 			AddPlugins(services, startupSettings);
 			AddMvc(services);
 			AddAuthentication(services);
+			services.AddRoadkillRateLimits();
 
 			if (startupSettings.IsRestApiEnabled)
 				AddSwagger(services);
@@ -180,7 +182,9 @@ namespace Roadkill.Core.DependencyResolution
 				options.ConstraintMap[Routing.LowercaseTransformerName] = typeof(LowercaseParameterTransformer);
 			});
 
-			services.AddControllersWithViews()
+			// Every POST (forms and AJAX) must carry the anti-forgery token: see the request-verification-token meta tag
+			// (HeadContent.cshtml), which setup.ts sends with AJAX requests and data-post links.
+			services.AddControllersWithViews(options => options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()))
 				.AddApplicationPart(typeof(RoadkillServiceCollectionExtensions).Assembly)
 				.AddJsonOptions(options =>
 				{
@@ -297,6 +301,7 @@ namespace Roadkill.Core.DependencyResolution
 			app.UseMiddleware<InstallCheckMiddleware>();
 
 			app.UseRouting();
+			app.UseRateLimiter(); // After the routing: the limits are set per action (RateLimitPolicies)
 			app.UseAuthentication();
 
 			// After the authentication, as the attachments of a private site need a login

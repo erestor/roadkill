@@ -4,6 +4,16 @@ module Roadkill.Web
 	/**
 	Setup for all pages.
 	*/
+	/**
+	Anti-forgery token (rendered in a meta tag of every page): sent as a header with every AJAX POST.
+	*/
+	$.ajaxPrefilter(function (options, originalOptions, jqXHR)
+	{
+		var type = (options.type || "GET").toUpperCase();
+		if (type !== "GET" && type !== "HEAD")
+			jqXHR.setRequestHeader("RequestVerificationToken", Setup.getRequestVerificationToken());
+	});
+
 	$(document).ready(function ()
 	{
 		Setup.configureBinds();
@@ -29,6 +39,27 @@ module Roadkill.Web
 			this.hideTemporaryAlerts();
 			this.bindInfoButton();
 			this.bindTimeAgo();
+			this.bindPostLinks();
+		}
+
+		public static getRequestVerificationToken() : string
+		{
+			return $("meta[name='request-verification-token']").attr("content") || "";
+		}
+
+		/**
+		Links with a data-post attribute (delete, revert...) are sent as a POST with the anti-forgery token, as they change data.
+		The handler is delegated to the document, so it runs after the .confirm handler, which cancels the first click.
+		*/
+		public static bindPostLinks()
+		{
+			$(document).on("click", "a[data-post]", function (e)
+			{
+				e.preventDefault();
+				var form = $("<form method='post'></form>").attr("action", $(this).attr("href"));
+				$("<input type='hidden' name='__RequestVerificationToken' />").val(Setup.getRequestVerificationToken()).appendTo(form);
+				form.appendTo("body").submit();
+			});
 		}
 
 		public static hideTemporaryAlerts()

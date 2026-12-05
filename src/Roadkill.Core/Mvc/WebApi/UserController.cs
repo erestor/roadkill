@@ -14,6 +14,7 @@ namespace Roadkill.Core.Mvc.WebApi
 	[ApiController]
 	[Route("api/user")]
 	[ApiKeyAuthorize]
+	[IgnoreAntiforgeryToken] // API key authentication, no cookie: not exposed to cross-site request forgery.
 	public class UserController : Microsoft.AspNetCore.Mvc.ControllerBase
 	{
 		private readonly UserServiceBase _userService;

@@ -20,6 +20,7 @@ namespace Roadkill.Core.Mvc.Controllers
 	/// </summary>
 	/// <remarks>If the web.config "installed" setting is "true", then all the actions in
 	/// this controller redirect to the homepage</remarks>
+	[IgnoreAntiforgeryToken] // Runs before any account exists, and refuses to run once installed.
 	public class InstallController : Controller
 	{
 		private readonly ConfigReaderWriter _configReaderWriter;

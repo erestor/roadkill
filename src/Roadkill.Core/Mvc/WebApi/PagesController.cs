@@ -11,6 +11,7 @@ namespace Roadkill.Core.Mvc.WebApi
 	[ApiController]
 	[Route("api/pages")]
 	[ApiKeyAuthorize]
+	[IgnoreAntiforgeryToken] // API key authentication, no cookie: not exposed to cross-site request forgery.
 	public class PagesController : Microsoft.AspNetCore.Mvc.ControllerBase
 	{
 		private readonly IPageService _pageService;

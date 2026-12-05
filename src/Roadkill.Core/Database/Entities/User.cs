@@ -116,15 +116,78 @@ namespace Roadkill.Core.Database
 		public void SetPassword(string password)
 		{
 			Salt = new Salt();
-			Password = HashPassword(password,Salt);
+			Password = HashPassword(password, Salt);
 		}
 
 		/// <summary>
-		/// Hashes a combination of the password and salt using SHA1, producing the same (uppercase hex) value as
-		/// the ASP.NET FormsAuthentication.HashPasswordForStoringInConfigFile method used by Roadkill 2.x, so
-		/// existing user passwords remain valid.
+		/// The prefix of the passwords hashed with PBKDF2: "PBKDF2-SHA256${iterations}${base64 hash}". Passwords without it
+		/// are the SHA1 hex hashes of Roadkill 2.x, which are still accepted and re-hashed at the next login.
+		/// </summary>
+		internal const string Pbkdf2Prefix = "PBKDF2-SHA256$";
+
+		/// <summary>
+		/// The PBKDF2 (HMAC-SHA256) iteration count for new password hashes (OWASP recommendation). Raising it makes the
+		/// existing hashes be re-hashed at the users' next login.
+		/// </summary>
+		public static int Pbkdf2Iterations { get; set; } = 600000;
+
+		private const int Pbkdf2HashSize = 32;
+
+		/// <summary>
+		/// Hashes a combination of the password and salt using PBKDF2 (HMAC-SHA256), for storing in <see cref="Password"/>.
 		/// </summary>
 		public static string HashPassword(string password, string salt)
+		{
+			return HashPbkdf2(password, salt, Pbkdf2Iterations);
+		}
+
+		/// <summary>
+		/// Checks the password against the stored hash, in constant time. The hash is either PBKDF2 (see
+		/// <see cref="HashPassword"/>) or the SHA1 hex hash of Roadkill 2.x.
+		/// </summary>
+		/// <param name="password">The password in plain text format.</param>
+		/// <param name="needsRehash">True when the password is correct but its hash is outdated (SHA1, or fewer PBKDF2
+		/// iterations than <see cref="Pbkdf2Iterations"/>): it should then be hashed again with <see cref="SetPassword"/>.</param>
+		public bool VerifyPassword(string password, out bool needsRehash)
+		{
+			needsRehash = false;
+			if (string.IsNullOrEmpty(Password) || password == null)
+				return false;
+
+			string expected;
+			if (Password.StartsWith(Pbkdf2Prefix, StringComparison.Ordinal))
+			{
+				string[] parts = Password.Substring(Pbkdf2Prefix.Length).Split('$');
+				if (parts.Length != 2 || !int.TryParse(parts[0], out int iterations) || iterations <= 0)
+					return false;
+
+				expected = HashPbkdf2(password, Salt, iterations);
+				needsRehash = iterations < Pbkdf2Iterations;
+			}
+			else
+			{
+				expected = HashSha1(password, Salt);
+				needsRehash = true;
+			}
+
+			bool isValid = CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(Password));
+			needsRehash &= isValid;
+			return isValid;
+		}
+
+		private static string HashPbkdf2(string password, string salt, int iterations)
+		{
+			byte[] hash = Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(salt ?? ""),
+				iterations, HashAlgorithmName.SHA256, Pbkdf2HashSize);
+
+			return Pbkdf2Prefix + iterations.ToString(System.Globalization.CultureInfo.InvariantCulture) + "$" + Convert.ToBase64String(hash);
+		}
+
+		/// <summary>
+		/// The Roadkill 2.x hash: SHA1 of the password and salt as uppercase hex (ASP.NET
+		/// FormsAuthentication.HashPasswordForStoringInConfigFile), only used to check the passwords not re-hashed yet.
+		/// </summary>
+		internal static string HashSha1(string password, string salt)
 		{
 			byte[] hash = SHA1.HashData(Encoding.UTF8.GetBytes(password + salt));
 			return Convert.ToHexString(hash);

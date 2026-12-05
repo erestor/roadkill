@@ -176,6 +176,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// Deletes and re-creates the search index.
 		/// </summary>
 		/// <returns>Redirects to the Tools action.</returns>
+		[HttpPost]
 		public ActionResult UpdateSearchIndex()
 		{
 			TempData["SuccessMessage"] = SiteStrings.SiteSettings_Tools_RebuildSearch_Message;
@@ -188,6 +189,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// Clears all wiki pages from the database.
 		/// </summary>
 		/// <returns>Redirects to the Tools action.</returns>
+		[HttpPost]
 		public ActionResult ClearPages()
 		{
 			TempData["SuccessMessage"] = SiteStrings.SiteSettings_Tools_ClearDatabase_Message;
@@ -202,6 +204,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// Renames a tag in the system, and updates all pages that use it.
 		/// </summary>
 		/// <returns>Redirects to the Tools action.</returns>
+		[HttpPost]
 		public ActionResult RenameTag(string oldTagName, string newTagName)
 		{
 			TempData["SuccessMessage"] = SiteStrings.SiteSettings_Tools_RenameTag_Message;

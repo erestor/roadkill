@@ -140,6 +140,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// </summary>
 		/// <param name="id">The email or username of the user to remove.</param>
 		/// <returns>Redirects to the Users action.</returns>
+		[HttpPost]
 		public ActionResult DeleteUser(string id)
 		{
 			UserService.DeleteUser(id);

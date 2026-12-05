@@ -119,6 +119,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// <returns>Redirects to AllPages action.</returns>
 		/// <remarks>This action requires admin rights.</remarks>
 		[AdminRequired]
+		[HttpPost]
 		public ActionResult Delete(int id)
 		{
 			_pageService.DeletePage(id);
@@ -263,6 +264,7 @@ namespace Roadkill.Core.Mvc.Controllers
 		/// <returns>Redirects to the History action using the pageId parameter.</returns>
 		/// <remarks>This action requires editor rights.</remarks>
 		[EditorRequired]
+		[HttpPost]
 		public ActionResult Revert(Guid versionId, int pageId)
 		{
 			// Check if the page is locked to admin edits only before reverting.

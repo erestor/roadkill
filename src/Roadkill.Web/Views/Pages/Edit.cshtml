@@ -30,6 +30,7 @@
 		@Html.BootstrapValidationSummary(SiteStrings.EditPage_Error)
 
 		<form class="form-horizontal" role="form" method="post" id="editpage-form">
+			@Html.AntiForgeryToken()
 			@(Html.HiddenFor<PageViewModel, int>(p => p.Id))
 			@(Html.HiddenFor<PageViewModel, string>(p => p.PreviousTitle))
 			@(Html.HiddenFor<PageViewModel, string>(p => p.RawTags))

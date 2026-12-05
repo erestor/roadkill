@@ -29,7 +29,7 @@
 			<td class="revert">
 			@if (i > 0 && RoadkillContext.IsLoggedIn && (!Model[i].IsPageAdminOnly || RoadkillContext.IsAdmin))
 			{
-			@Html.ActionLink(SiteStrings.History_RevertLink, "Revert", new { versionId = Model[i].Id, pageId = Model[i].PageId }, new {@class = "btn btn-mini btn-primary" })
+			@Html.ActionLink(SiteStrings.History_RevertLink, "Revert", new { versionId = Model[i].Id, pageId = Model[i].PageId }, new {@class = "btn btn-mini btn-primary", data_post = "true" })
 			}
 			</td>
 		</tr>

@@ -34,6 +34,7 @@
 	@Html.BootstrapValidationSummary(SiteStrings.SiteSettings_UserManagement_AddUser_Error)
 
 	<form role="form" method="post" id="addedit-user-form">
+		@Html.AntiForgeryToken()
 		<div class="form-group">
 			<label for="NewUsername">@SiteStrings.Shared_Username_Label</label>
 			@Html.BootstrapTextBoxFor(s => s.NewUsername, SiteStrings.SiteSettings_UserManagement_AddUser_Help)

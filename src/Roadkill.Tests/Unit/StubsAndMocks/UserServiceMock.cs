@@ -60,8 +60,7 @@ namespace Roadkill.Tests.Unit.StubsAndMocks
 			User user = GetUser(email);
 			if (user != null)
 			{
-				string hashedPassword = User.HashPassword(password, user.Salt);
-				bool isLoggedIn = user.Password == hashedPassword;
+				bool isLoggedIn = user.VerifyPassword(password, out _);
 
 				if (isLoggedIn)
 				{

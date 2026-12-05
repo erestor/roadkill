@@ -1,4 +1,6 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 <!-- Roadkill core header -->
+	<meta name="request-verification-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
 	@* Skolaris: only content pages (home page, wiki pages, all pages, all tags) are indexed; they set ViewData["Indexable"] = true *@
 	@if (!(ViewData["Indexable"] is bool indexable && indexable))
 	{

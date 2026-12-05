@@ -439,7 +439,7 @@ namespace Roadkill.Tests.Unit.Services
 						<span class=""icon-bar""></span>
 					</button>
 				</div><div id=""left-menu-toggle"" class=""collapse navbar-collapse"">
-<ul class =""nav navbar-nav""><li> <a href=""/"">Main Page</a></li><li> <a href=""/pages/alltags"">Categories</a></li><li> <a href=""/pages/alltagswithpages"">Pages by tag</a></li><li> <a href=""/pages/allpages"">All pages</a></li><li> <a href=""/pages/new"">New page</a></li><li> <a href=""/filemanager"">Manage files</a></li><li> <a href=""/settings"">Site settings</a></li></ul>
+<ul class =""nav navbar-nav""><li> <a href=""/"">Home</a></li><li> <a href=""/pages/alltags"">Categories</a></li><li> <a href=""/pages/alltagswithpages"">Pages by tag</a></li><li> <a href=""/pages/allpages"">All pages</a></li><li> <a href=""/pages/new"">New page</a></li><li> <a href=""/filemanager"">Manage files</a></li><li> <a href=""/settings"">Site settings</a></li></ul>
 </div>
 </nav>";
 
@@ -455,7 +455,7 @@ namespace Roadkill.Tests.Unit.Services
 		{
 			// Arrange
 			string expectedHtml = @"<div id=""leftmenu"">
-<ul><li> <a href=""/"">Main Page</a></li><li> <a href=""/pages/alltags"">Categories</a></li><li> <a href=""/pages/alltagswithpages"">Pages by tag</a></li><li> <a href=""/pages/allpages"">All pages</a></li><li> <a href=""/pages/new"">New page</a></li><li> <a href=""/filemanager"">Manage files</a></li><li> <a href=""/settings"">Site settings</a></li></ul>
+<ul><li> <a href=""/"">Home</a></li><li> <a href=""/pages/alltags"">Categories</a></li><li> <a href=""/pages/alltagswithpages"">Pages by tag</a></li><li> <a href=""/pages/allpages"">All pages</a></li><li> <a href=""/pages/new"">New page</a></li><li> <a href=""/filemanager"">Manage files</a></li><li> <a href=""/settings"">Site settings</a></li></ul>
 </div>";
 
 			// Act

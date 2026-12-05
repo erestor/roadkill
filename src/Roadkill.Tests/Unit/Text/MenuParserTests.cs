@@ -53,7 +53,7 @@ namespace Roadkill.Tests.Unit.Text
 			string menuMarkup = "* %categories%\r\n\r\n%allpages%\r\n%mainpage%\r\n%newpage%\r\n%managefiles%\r\n%sitesettings%\r\n";
 			string expectedHtml = "<ul><li><a href=\"/pages/alltags\">Categories</a></li></ul>" +
 								  "<a href=\"/pages/allpages\">All pages</a>" +
-								  "<a href=\"/\">Main Page</a>" +
+								  "<a href=\"/\">Home</a>" +
 								  "<a href=\"/pages/new\">New page</a>" +
 								  "<a href=\"/filemanager\">Manage files</a>" +
 								  "<a href=\"/settings\">Site settings</a>";
@@ -92,7 +92,7 @@ namespace Roadkill.Tests.Unit.Text
 			string menuMarkup = "* %categories%\r\n\r\n%allpages%\r\n%mainpage%\r\n%newpage%\r\n%managefiles%\r\n%sitesettings%\r\n";
 			string expectedHtml = "<ul><li><a href=\"/pages/alltags\">Categories</a></li></ul>" +
 								  "<a href=\"/pages/allpages\">All pages</a>" +
-								  "<a href=\"/\">Main Page</a>" +
+								  "<a href=\"/\">Home</a>" +
 								  "<a href=\"/pages/new\">New page</a><a href=\"/filemanager\">Manage files</a>";
 
 			_settingsRepository.SiteSettings.MenuMarkup = menuMarkup;
@@ -114,7 +114,7 @@ namespace Roadkill.Tests.Unit.Text
 			string menuMarkup = "* %categories%\r\n\r\n%allpages%\r\n%mainpage%\r\n%newpage%\r\n%managefiles%\r\n%sitesettings%\r\n";
 			string expectedHtml = "<ul><li><a href=\"/pages/alltags\">Categories</a></li></ul>" +
 								  "<a href=\"/pages/allpages\">All pages</a>" +
-								  "<a href=\"/\">Main Page</a>";
+								  "<a href=\"/\">Home</a>";
 
 			_settingsRepository.SiteSettings.MenuMarkup = menuMarkup;
 
@@ -126,8 +126,8 @@ namespace Roadkill.Tests.Unit.Text
 		}
 
 		[Test]
-		[TestCase("Creole", "<a href=\"/\">Main Page</a>")]
-		[TestCase("Markdown", "<a href=\"/\">Main Page</a>")]
+		[TestCase("Creole", "<a href=\"/\">Home</a>")]
+		[TestCase("Markdown", "<a href=\"/\">Home</a>")]
 		public void Should_Remove_Empty_UL_Tags_For_Logged_In_Tokens_When_Not_Logged_In(string markupType, string expectedHtml)
 		{
 			// Arrange - \r\n is important so the markdown is valid
